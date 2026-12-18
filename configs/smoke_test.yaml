@@ -1,0 +1,30 @@
+# Tiny configuration to verify the pipeline end-to-end on a handful of cases.
+# NOT meaningful for model quality.
+seed: 0
+data:
+  splits_file: data/splits.json
+  label_scheme: brats2021
+  modalities: [t1, t1ce, t2, flair]
+  pixdim: null
+  roi_size: [64, 64, 64]
+  cache_rate: 0.0
+  num_workers: 0
+model:
+  arch: segresnet
+  dropout: 0.0
+  init_filters: 8
+train:
+  output_dir: runs/smoke
+  epochs: 2
+  batch_size: 1
+  lr: 0.0001
+  weight_decay: 0.00001
+  warmup_epochs: 0
+  grad_clip: 1.0
+  amp: false
+  val_interval: 1
+  modality_dropout: 0.0
+val:
+  sw_batch_size: 1
+  overlap: 0.25
+  threshold: 0.5

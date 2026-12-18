@@ -1,0 +1,34 @@
+# NeuroVision AI - default configuration (SegResNet baseline).
+seed: 42
+
+data:
+  splits_file: data/splits.json      # produced by `nv-prepare`
+  label_scheme: brats2021            # brats2021 | brats2023 | msd
+  modalities: [t1, t1ce, t2, flair]  # any subset/order of these four
+  pixdim: null                       # e.g. [1.0, 1.0, 1.0] to resample; null keeps native spacing
+  roi_size: [128, 128, 128]          # training patch / sliding-window size
+  cache_rate: 0.0                    # 0 = no RAM caching; 1 = cache all (needs lots of RAM)
+  num_workers: 4
+
+model:
+  arch: segresnet                    # segresnet | unet3d | dynunet | swinunetr
+  dropout: 0.2
+  init_filters: 16                   # segresnet only
+  feature_size: 48                   # swinunetr only
+
+train:
+  output_dir: runs/segresnet_baseline
+  epochs: 300
+  batch_size: 2
+  lr: 0.0001
+  weight_decay: 0.00001
+  warmup_epochs: 5
+  grad_clip: 1.0
+  amp: true
+  val_interval: 2
+  modality_dropout: 0.0              # >0 trains robustness to missing modalities
+
+val:
+  sw_batch_size: 2
+  overlap: 0.5
+  threshold: 0.5

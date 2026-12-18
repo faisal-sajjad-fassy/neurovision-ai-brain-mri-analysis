@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/raw/
+data/processed/
+data/splits.json
+runs/
+reports/
+*.pt
+*.nii
+*.nii.gz
+.venv/
+.DS_Store
+
+# Python environments and IDE files
+**/.venv/
+**/venv/
+**/.idea/
+__pycache__/
+*.py[cod]
+
+# MRI datasets and generated results
+data/
+runs/
+*.nii
+*.nii.gz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+
+# Temporary files
+.DS_Store
+Thumbs.db

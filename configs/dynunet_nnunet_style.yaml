@@ -1,0 +1,34 @@
+# nnU-Net-style architecture (MONAI DynUNet: residual blocks, instance norm,
+# deep supervision). This is the nnU-Net *network design*, not the full nnU-Net
+# self-configuring pipeline. See docs/DESIGN.md.
+seed: 42
+
+data:
+  splits_file: data/splits.json
+  label_scheme: brats2021
+  modalities: [t1, t1ce, t2, flair]
+  pixdim: null
+  roi_size: [128, 128, 128]          # must be divisible by 16 for this DynUNet
+  cache_rate: 0.0
+  num_workers: 4
+
+model:
+  arch: dynunet
+  dropout: 0.0
+
+train:
+  output_dir: runs/dynunet
+  epochs: 300
+  batch_size: 2
+  lr: 0.0001
+  weight_decay: 0.00001
+  warmup_epochs: 5
+  grad_clip: 1.0
+  amp: true
+  val_interval: 2
+  modality_dropout: 0.0
+
+val:
+  sw_batch_size: 2
+  overlap: 0.5
+  threshold: 0.5
